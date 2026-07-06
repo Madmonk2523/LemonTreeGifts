@@ -187,6 +187,10 @@ h3 {
   background: var(--leaf-dark);
 }
 
+.nav-backdrop {
+  display: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -513,6 +517,16 @@ address a {
     z-index: 5;
   }
 
+  .nav-backdrop {
+    position: fixed;
+    inset: 0;
+    display: none;
+    border: 0;
+    background: rgba(21, 30, 23, 0.35);
+    backdrop-filter: blur(2px);
+    z-index: 4;
+  }
+
   .nav-links a {
     min-height: 3.25rem;
     padding: 0.75rem 0.9rem;
@@ -521,6 +535,10 @@ address a {
 
   .nav-links a:not(.button) {
     background: var(--cream);
+  }
+
+  body.nav-open .nav-backdrop {
+    display: block;
   }
 
   .nav-links.is-open {

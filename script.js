@@ -1,5 +1,6 @@
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('#nav-links');
+const navBackdrop = document.querySelector('.nav-backdrop');
 
 const closeMenu = () => {
   navLinks?.classList.remove('is-open');
@@ -18,6 +19,8 @@ navLinks?.addEventListener('click', (event) => {
     closeMenu();
   }
 });
+
+navBackdrop?.addEventListener('click', closeMenu);
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape') {
